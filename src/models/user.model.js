@@ -23,7 +23,7 @@ const UserSchema = new Schema(
 		},
 		tokenVersion: { type: Number, default: 0 },
 	},
-	{ timestamps: true, autoSearchIndex: true },
+	{ timestamps: true },
 )
 
 module.exports = new mongoose.model('User', UserSchema)

@@ -10,8 +10,14 @@ const CategorySchema = new Schema(
 			minLength: 2,
 			maxLength: 60,
 		},
+		products: [
+			{
+				type: mongoose.Schema.Types.ObjectId,
+				ref: 'Product',
+			},
+		],
 	},
-	{ timestamps: true, autoSearchIndex: true },
+	{ timestamps: true },
 )
 
 module.exports = new mongoose.model('Category', CategorySchema)
