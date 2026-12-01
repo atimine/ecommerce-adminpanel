@@ -5,7 +5,9 @@
     <form id="filterForm" action="/products" method="get">
 
       <details class="fgroup">
-        <summary>Categories <svg class="icon"><use href="#i-chevron-down"/></svg></summary>
+        <summary>Categories <svg class="icon">
+            <use href="#i-chevron-down" />
+          </svg></summary>
         <div class="fgroup__body">
           {{#each categories}}
           <label class="check">
@@ -17,14 +19,20 @@
       </details>
 
       <details class="fgroup" open>
-        <summary>Product Price <svg class="icon"><use href="#i-chevron-down"/></svg></summary>
+        <summary>Product Price <svg class="icon">
+            <use href="#i-chevron-down" />
+          </svg></summary>
         <div class="fgroup__body" id="priceChecks">
           <label class="check"><input type="checkbox" name="price" value="all" checked><span>All Price</span></label>
           <label class="check"><input type="checkbox" name="price" value="0-200"><span>Below $200 (145)</span></label>
-          <label class="check"><input type="checkbox" name="price" value="200-500"><span>$200 - $500 (1,885)</span></label>
-          <label class="check"><input type="checkbox" name="price" value="500-800"><span>$500 - $800 (2,276)</span></label>
-          <label class="check"><input type="checkbox" name="price" value="800-1000"><span>$800 - $1000 (12,676)</span></label>
-          <label class="check"><input type="checkbox" name="price" value="1000-1100"><span>$1000 - $1100 (13,123)</span></label>
+          <label class="check"><input type="checkbox" name="price" value="200-500"><span>$200 - $500
+              (1,885)</span></label>
+          <label class="check"><input type="checkbox" name="price" value="500-800"><span>$500 - $800
+              (2,276)</span></label>
+          <label class="check"><input type="checkbox" name="price" value="800-1000"><span>$800 - $1000
+              (12,676)</span></label>
+          <label class="check"><input type="checkbox" name="price" value="1000-1100"><span>$1000 - $1100
+              (13,123)</span></label>
         </div>
       </details>
 
@@ -33,15 +41,23 @@
 
         <div class="range" id="range">
           <output class="range__tip" id="rangeTip" for="rangeMax">$1100</output>
-          <div class="range__track"><div class="range__fill" id="rangeFill"></div></div>
-          <input type="range" id="rangeMin" min="0" max="1100" step="10" value="{{#if priceMin}}{{priceMin}}{{else}}0{{/if}}" aria-label="Minimum price">
-          <input type="range" id="rangeMax" min="0" max="1100" step="10" value="{{#if priceMax}}{{priceMax}}{{else}}1100{{/if}}" aria-label="Maximum price">
+          <div class="range__track">
+            <div class="range__fill" id="rangeFill"></div>
+          </div>
+          <input type="range" id="rangeMin" min="0" max="1100" step="10"
+            value="{{#if priceMin}}{{priceMin}}{{else}}0{{/if}}" aria-label="Minimum price">
+          <input type="range" id="rangeMax" min="0" max="1100" step="10"
+            value="{{#if priceMax}}{{priceMax}}{{else}}1100{{/if}}" aria-label="Maximum price">
         </div>
 
         <div class="range-inputs">
-          <label class="money"><span>$</span><input class="input" type="number" inputmode="numeric" id="minPrice" name="min" min="0" max="1100" step="10" value="{{#if priceMin}}{{priceMin}}{{else}}0{{/if}}" aria-label="Minimum price"></label>
+          <label class="money"><span>$</span><input class="input" type="number" inputmode="numeric" id="minPrice"
+              name="min" min="0" max="1100" step="10" value="{{#if priceMin}}{{priceMin}}{{else}}0{{/if}}"
+              aria-label="Minimum price"></label>
           <i aria-hidden="true"></i>
-          <label class="money"><span>$</span><input class="input" type="number" inputmode="numeric" id="maxPrice" name="max" min="0" max="1100" step="10" value="{{#if priceMax}}{{priceMax}}{{else}}1100{{/if}}" aria-label="Maximum price"></label>
+          <label class="money"><span>$</span><input class="input" type="number" inputmode="numeric" id="maxPrice"
+              name="max" min="0" max="1100" step="10" value="{{#if priceMax}}{{priceMax}}{{else}}1100{{/if}}"
+              aria-label="Maximum price"></label>
         </div>
       </div>
 
@@ -56,7 +72,9 @@
       <div class="toolbar__info">
         <nav class="crumbs" aria-label="Breadcrumb">
           <a href="/categories">Categories</a>
-          <svg class="icon"><use href="#i-chevron-right"/></svg>
+          <svg class="icon">
+            <use href="#i-chevron-right" />
+          </svg>
           <b>{{#if filterLabel}}{{filterLabel}}{{else}}All Price{{/if}}</b>
         </nav>
         <p class="toolbar__count">Showing all <b>{{total}}</b> products</p>
@@ -64,12 +82,17 @@
 
       <div class="toolbar__actions">
 
-        <button class="btn btn--ghost toolbar__filter" id="filterToggle" type="button" aria-expanded="false" aria-controls="filters">
-          Filter <svg class="icon"><use href="#i-sliders"/></svg>
+        <button class="btn btn--ghost toolbar__filter" id="filterToggle" type="button" aria-expanded="false"
+          aria-controls="filters">
+          Filter <svg class="icon">
+            <use href="#i-sliders" />
+          </svg>
         </button>
 
         <a class="btn btn--primary" href="/products/create">
-          <svg class="icon"><use href="#i-plus"/></svg>Create Product
+          <svg class="icon">
+            <use href="#i-plus" />
+          </svg>Create Product
         </a>
       </div>
     </section>
@@ -78,8 +101,11 @@
       {{#each products}}
       <article class="product">
         <div class="product__media">
-          <img src="{{image}}" alt="{{name}}" loading="lazy" onerror="this.onerror=null;this.src='/img/placeholder.svg'">
-          <span class="product__likes"><svg class="icon"><use href="#i-heart"/></svg>{{likes}}</span>
+          <img src="{{image}}" alt="{{name}}" loading="lazy"
+            onerror="this.onerror=null;this.src='/img/placeholder.svg'">
+          <span class="product__likes"><svg class="icon">
+              <use href="#i-heart" />
+            </svg>{{likes}}</span>
         </div>
 
         <div class="product__body">
@@ -90,13 +116,14 @@
         <div class="product__foot">
           <strong class="product__price">${{price}}</strong>
           <div class="product__actions">
-            <a class="round-btn" href="/products/{{id}}/edit" aria-label="Edit {{name}}"><svg class="icon"><use href="#i-edit"/></svg></a>
-            <button class="round-btn round-btn--danger" type="button" aria-label="Delete {{name}}"
-              data-confirm
-              data-confirm-title="Delete product?"
-              data-confirm-text="“{{name}}” will be removed permanently."
-              data-confirm-action="/products/{{id}}/delete"
-              data-confirm-button="Delete"><svg class="icon"><use href="#i-trash"/></svg></button>
+            <a class="round-btn" href="/products/{{id}}/edit" aria-label="Edit {{name}}"><svg class="icon">
+                <use href="#i-edit" />
+              </svg></a>
+            <button class="round-btn round-btn--danger" type="button" aria-label="Delete {{name}}" data-confirm
+              data-confirm-title="Delete product?" data-confirm-text="“{{name}}” will be removed permanently."
+              data-confirm-action="/products/{{id}}/delete" data-confirm-button="Delete"><svg class="icon">
+                <use href="#i-trash" />
+              </svg></button>
           </div>
         </div>
       </article>

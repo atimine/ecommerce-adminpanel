@@ -2,9 +2,13 @@
 
   <section class="card">
     <nav class="tabs" aria-label="Order groups">
-      <a class="tab {{#if tabNew}}is-active{{/if}}" href="/orders/edit?tab=new" {{#if tabNew}}aria-current="page"{{/if}}>New Orders <span class="tab__count">{{counts.new}}</span></a>
-      <a class="tab {{#if tabConfirmed}}is-active{{/if}}" href="/orders/edit?tab=confirmed" {{#if tabConfirmed}}aria-current="page"{{/if}}>Confirmed Orders <span class="tab__count">{{counts.confirmed}}</span></a>
-      <a class="tab {{#if tabCanceled}}is-active{{/if}}" href="/orders/edit?tab=canceled" {{#if tabCanceled}}aria-current="page"{{/if}}>Canceled Orders <span class="tab__count">{{counts.canceled}}</span></a>
+      <a class="tab {{#if tabNew}}is-active{{/if}}" href="/orders/edit?tab=new" {{#if tabNew}}aria-current="page"
+        {{/if}}>New Orders <span class="tab__count">{{counts.new}}</span></a>
+      <a class="tab {{#if tabConfirmed}}is-active{{/if}}" href="/orders/edit?tab=confirmed" {{#if
+        tabConfirmed}}aria-current="page" {{/if}}>Confirmed Orders <span
+          class="tab__count">{{counts.confirmed}}</span></a>
+      <a class="tab {{#if tabCanceled}}is-active{{/if}}" href="/orders/edit?tab=canceled" {{#if
+        tabCanceled}}aria-current="page" {{/if}}>Canceled Orders <span class="tab__count">{{counts.canceled}}</span></a>
     </nav>
 
     <div class="table-wrap">
@@ -35,30 +39,34 @@
             {{#if ../tabConfirmed}}
             <td>{{#if courier}}{{courier}}{{else}}<span class="badge badge--pending">Not assigned</span>{{/if}}</td>
             <td>
-              <button class="btn btn--sm btn--accent-soft" type="button"
-                data-assign data-order="{{uid}}" data-order-id="{{id}}" data-current="{{courierId}}">
-                <svg class="icon"><use href="#i-truck"/></svg>{{#if courier}}Change{{else}}Assign Courier{{/if}}
+              <button class="btn btn--sm btn--accent-soft" type="button" data-assign data-order="{{uid}}"
+                data-order-id="{{id}}" data-current="{{courierId}}">
+                <svg class="icon">
+                  <use href="#i-truck" />
+                </svg>{{#if courier}}Change{{else}}Assign Courier{{/if}}
               </button>
             </td>
             {{/if}}
             {{#if ../tabNew}}
             <td>
               <div class="row-actions">
-                <button class="btn btn--sm btn--success-soft" type="button"
-                  data-confirm data-confirm-tone="success"
+                <button class="btn btn--sm btn--success-soft" type="button" data-confirm data-confirm-tone="success"
                   data-confirm-title="Confirm this order?"
                   data-confirm-text="Order {{id}} for {{customer}} will be confirmed and can be assigned to a courier."
-                  data-confirm-action="/orders/{{uid}}/confirm"
-                  data-confirm-button="Confirm order" data-confirm-dismiss="Go back">
-                  <svg class="icon"><use href="#i-check-circle"/></svg>Confirm
+                  data-confirm-action="/orders/{{uid}}/confirm" data-confirm-button="Confirm order"
+                  data-confirm-dismiss="Go back">
+                  <svg class="icon">
+                    <use href="#i-check-circle" />
+                  </svg>Confirm
                 </button>
-                <button class="btn btn--sm btn--danger-soft" type="button"
-                  data-confirm data-confirm-icon="i-ban"
+                <button class="btn btn--sm btn--danger-soft" type="button" data-confirm data-confirm-icon="i-ban"
                   data-confirm-title="Cancel this order?"
                   data-confirm-text="Order {{id}} for {{customer}} will be moved to Canceled Orders."
-                  data-confirm-action="/orders/{{uid}}/cancel"
-                  data-confirm-button="Cancel order" data-confirm-dismiss="Go back">
-                  <svg class="icon"><use href="#i-ban"/></svg>Cancel
+                  data-confirm-action="/orders/{{uid}}/cancel" data-confirm-button="Cancel order"
+                  data-confirm-dismiss="Go back">
+                  <svg class="icon">
+                    <use href="#i-ban" />
+                  </svg>Cancel
                 </button>
               </div>
             </td>
@@ -68,7 +76,9 @@
             {{/if}}
           </tr>
           {{else}}
-          <tr><td class="table__empty" colspan="9">No orders in this group.</td></tr>
+          <tr>
+            <td class="table__empty" colspan="9">No orders in this group.</td>
+          </tr>
           {{/each}}
         </tbody>
       </table>
@@ -83,7 +93,9 @@
 {{!-- ============ Assign courier dialog ============ --}}
 <dialog class="dialog" id="courierDialog" aria-labelledby="courierTitle">
   <form class="dialog__box" id="courierForm" method="post" novalidate>
-    <span class="tint tint--blue dialog__icon"><svg class="icon"><use href="#i-truck"/></svg></span>
+    <span class="tint tint--blue dialog__icon"><svg class="icon">
+        <use href="#i-truck" />
+      </svg></span>
     <h2 id="courierTitle">Assign courier</h2>
     <p id="courierText">Choose who will deliver this order.</p>
 

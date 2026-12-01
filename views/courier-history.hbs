@@ -7,7 +7,8 @@
 
     <form id="monthForm" action="/couriers/history" method="get">
       <select class="input select select--pill" id="month" name="period" aria-label="Filter by period">
-        <option value="current" {{#unless periodLast}}{{#unless periodAll}}selected{{/unless}}{{/unless}}>This Month</option>
+        <option value="current" {{#unless periodLast}}{{#unless periodAll}}selected{{/unless}}{{/unless}}>This Month
+        </option>
         <option value="last" {{#if periodLast}}selected{{/if}}>Last Month</option>
         <option value="all" {{#if periodAll}}selected{{/if}}>All Time</option>
       </select>
@@ -43,7 +44,9 @@
           </td>
         </tr>
         {{else}}
-        <tr><td class="table__empty" colspan="4">No completed orders for this period.</td></tr>
+        <tr>
+          <td class="table__empty" colspan="4">No completed orders for this period.</td>
+        </tr>
         {{/each}}
       </tbody>
     </table>

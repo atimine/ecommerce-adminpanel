@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,8 +10,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/components.css">
-  {{#if pageCss}}<link rel="stylesheet" href="/css/{{pageCss}}.css">{{/if}}
+  {{#if pageCss}}
+  <link rel="stylesheet" href="/css/{{pageCss}}.css">{{/if}}
 </head>
+
 <body>
   {{> icons}}
 
@@ -31,6 +34,8 @@
 
   <script src="/js/main.js"></script>
   <script src="/js/modal.js"></script>
-  {{#if pageJs}}<script src="/js/{{pageJs}}.js"></script>{{/if}}
+  {{#if pageJs}}
+  <script src="/js/{{pageJs}}.js"></script>{{/if}}
 </body>
+
 </html>

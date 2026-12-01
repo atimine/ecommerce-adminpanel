@@ -14,7 +14,6 @@ const ProductSchema = new Schema(
 		description: { type: String, maxLength: 200 },
 		image: [ImageSchema],
 		price: { type: Number, default: 0 },
-		telegramId: { type: String, unique: true },
 		category: [
 			{
 				type: mongoose.Schema.Types.ObjectId,

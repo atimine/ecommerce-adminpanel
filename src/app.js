@@ -57,6 +57,13 @@ app.use('/categories', authenticate, categoryRouter)
 app.use('/profile', authenticate, profileRouter)
 app.get('/', (req, res) => res.redirect('/overview'))
 
+// app.use((err, req, res, next) => {
+// 	if (res.headersSent) {
+// 		return next(err)
+// 	}
+// 	res.status(400).send(`Something went wrong: ${err.code}`)
+// })
+
 async function boost() {
 	app.listen(PORT, err => {
 		if (err) {

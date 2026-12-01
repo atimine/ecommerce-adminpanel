@@ -1,3 +1,5 @@
+const productModel = require('../../models/product.model')
+const categoryModel = require('../../models/category.model')
 class ProductController {
 	async getProducts(req, res) {
 		res.render('products', {
@@ -26,7 +28,7 @@ class ProductController {
 		})
 	}
 
-	async createProduct(req, res) {
+	async renderProductForm(req, res) {
 		res.render('product-form', {
 			pageTitle: 'Create Product',
 			pageDescription: 'View and manage all listed products easily.',
@@ -42,6 +44,26 @@ class ProductController {
 		// 	  EDIT: same view, add  product: { name, description, price, category, image }
 		// 	  and mark the current category with  selected: true  inside categories.
 		// The form posts multipart/form-data: fields name, category, price, description, images (file, multiple).
+	}
+
+	async createProduct(req, res) {
+		const { name, category, price, description } = req.body
+		const files = req.files
+
+		const existingCategory = await categoryModel.findOne({ category })
+
+		if (!existingCategory) return res.render('product-form')
+
+		const result = await productModel.create({
+			name,
+			category: '6b0eb5e2609d65940e7d0ed2',
+			price,
+			image: req.files,
+		})
+
+		console.log(result)
+
+		res.redirect('/products/create')
 	}
 }
 

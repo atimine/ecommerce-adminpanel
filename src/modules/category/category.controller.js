@@ -1,3 +1,5 @@
+const categoryModel = require('../../models/category.model')
+
 class CategoryController {
 	async getCategories(req, res) {
 		res.render('categories', {
@@ -27,6 +29,19 @@ class CategoryController {
 		//   POST routes used here:
 		//     /categories (create)   /categories/:id/edit   /categories/:id/suspend   /categories/:id/activate   /categories/:id/delete
 		// --}}
+	}
+
+	async createCategory(req, res) {
+		const { name } = req.body
+		const existingCategory = await categoryModel.findOne({
+			name,
+		})
+
+		if (existingCategory) return res.render('categories')
+
+		await categoryModel.create({ name })
+
+		res.redirect(200, '/categories')
 	}
 }
 
