@@ -1,6 +1,5 @@
 <div class="products-layout">
 
-  {{!-- ============ Filters ============ --}}
   <aside class="filters card" id="filters">
     <form id="filterForm" action="/products" method="get">
 
@@ -11,7 +10,7 @@
         <div class="fgroup__body">
           {{#each categories}}
           <label class="check">
-            <input type="checkbox" name="category" value="{{slug}}" {{#if checked}}checked{{/if}}>
+            <input type="checkbox" name="category" value="{{id}}" {{#if checked}}checked{{/if}}>
             <span>{{name}}{{#if count}} ({{count}}){{/if}}</span>
           </label>
           {{/each}}
@@ -65,7 +64,6 @@
     </form>
   </aside>
 
-  {{!-- ============ Toolbar + grid ============ --}}
   <div class="products-main">
 
     <section class="toolbar card">
@@ -101,8 +99,7 @@
       {{#each products}}
       <article class="product">
         <div class="product__media">
-          <img src="{{image}}" alt="{{name}}" loading="lazy"
-            onerror="this.onerror=null;this.src='/img/placeholder.svg'">
+          <img src="..{{image}}" alt="{{name}}" loading="lazy" onerror="this.onerror=null;this.src='/placeholder.svg'">
           <span class="product__likes"><svg class="icon">
               <use href="#i-heart" />
             </svg>{{likes}}</span>

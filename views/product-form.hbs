@@ -1,10 +1,10 @@
-<form class="pform" id="productForm" action="/products" method="post" enctype="multipart/form-data" novalidate
+<form class="pform" id="productForm" action="{{formAction}}" method="post" enctype="multipart/form-data" novalidate
   data-has-image="{{#if product.image}}true{{/if}}">
 
   <aside class="pv card" aria-label="Product preview">
     <div class="pv__media">
       <img id="pvImage" src="{{#if product.image}}{{product.image}}{{else}}/placeholder.svg{{/if}}"
-        alt="Product preview" onerror="this.onerror=null;this.src='/img/placeholder.svg'">
+        alt="Product preview" onerror="this.onerror=null;this.src='/placeholder.svg'">
     </div>
     <div class="pv__thumbs" id="pvThumbs" hidden></div>
 
@@ -55,7 +55,7 @@
           <select class="input select" id="category" name="category" required>
             <option value="" disabled {{#unless product.category}}selected{{/unless}}>Choose a category</option>
             {{#each categories}}
-            <option value="{{slug}}" {{#if selected}}selected{{/if}}>{{name}}</option>
+            <option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>
             {{/each}}
           </select>
           <p class="field__error">Choose a category.</p>

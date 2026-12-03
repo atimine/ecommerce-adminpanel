@@ -23,4 +23,4 @@ const storage = multer.diskStorage({
 
 const upload = multer({ fileFilter, storage })
 
-module.exports = upload.array('images', 10)
+module.exports = upload.single('images')

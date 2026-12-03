@@ -2,7 +2,7 @@ const mongoose = require('mongoose')
 const { Schema } = mongoose
 
 const ImageSchema = new Schema({
-	url: String,
+	url: { type: String, required: true },
 	fileName: String,
 	mimetype: String,
 	size: Number,
@@ -12,15 +12,13 @@ const ProductSchema = new Schema(
 	{
 		name: { type: String, required: true, minLength: 2, maxLength: 120 },
 		description: { type: String, maxLength: 200 },
-		image: [ImageSchema],
+		image: ImageSchema, // should be array later
 		price: { type: Number, default: 0 },
-		category: [
-			{
-				type: mongoose.Schema.Types.ObjectId,
-				ref: 'Category',
-				required: true,
-			},
-		],
+		category: {
+			type: mongoose.Schema.Types.ObjectId,
+			ref: 'Category',
+			required: true,
+		}, // make it array later N:M
 		inStock: {
 			type: Boolean,
 			default: true,
