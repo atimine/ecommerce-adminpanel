@@ -26,7 +26,7 @@ const OrderSchema = new Schema(
 		},
 		items: [OrderItemsSchema],
 		totalAmount: { type: Number, required: true },
-		location: { type: LocationSchema, required: true },
+		location: { type: LocationSchema }, //required: true
 		status: {
 			type: String,
 			enum: [

@@ -3,8 +3,8 @@ const orderController = require('./order.controller')
 const router = express.Router()
 
 router.get('/', orderController.getOrders)
-router.get('/edit', orderController.editOrder)
+router.get('/edit', orderController.renderUpdateOrder)
 
-// router.post('/logout', authController.logout)
+router.post('/', orderController.createOrder)
 
 module.exports = router

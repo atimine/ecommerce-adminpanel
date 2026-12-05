@@ -18,7 +18,7 @@
           <th>Name</th>
           <th>Phone</th>
           <th>Telegram ID</th>
-          <th>Location</th>
+          {{!-- <th>Location</th> --}}
           <th>Access</th>
           <th>Action</th>
         </tr>
@@ -35,7 +35,7 @@
           </td>
           <td>{{phone}}</td>
           <td>{{telegramId}}</td>
-          <td class="cell-clip" title="{{location}}">{{location}}</td>
+          {{!-- <td class="cell-clip" title="{{location}}">{{location}}</td> --}}
           <td>
             {{#if blocked}}
             <button class="btn btn--sm btn--success-soft" type="button" data-confirm data-confirm-tone="success"
@@ -89,4 +89,4 @@
   {{> pager}}
 </section>
 
-{{> person-dialog editTitle="Edit courier" addTitle="Add courier"}}
+{{> person-dialog editTitle="Edit courier" addTitle="Add courier", actionCourier="/couriers"}}
