@@ -57,24 +57,6 @@ class ProductController {
 		// The form posts multipart/form-data: fields name, category, price, description, images (file, multiple).
 	}
 
-	async createProduct(req, res) {
-		const { category } = req.body
-		const { filename, mimetype, size } = req.file
-
-		const existingCategory = await categoryModel.findOne({ _id: category })
-
-		if (!existingCategory) return res.render('product-form')
-
-		const result = await productModel.create({
-			...req.body,
-			image: { url: `/uploads/${filename}`, mimetype, filename, size },
-		})
-
-		console.log(result)
-
-		res.redirect('/products/create')
-	}
-
 	async renderUpdateProduct(req, res) {
 		const id = req.params.id
 		const categories = await categoryModel.find()
@@ -113,21 +95,39 @@ class ProductController {
 		})
 	}
 
+	async createProduct(req, res) {
+		const { category } = req.body
+		const { filename, mimetype, size } = req.file
+
+		const existingCategory = await categoryModel.findOne({ _id: category })
+
+		if (!existingCategory) return res.render('product-form')
+
+		const result = await productModel.create({
+			...req.body,
+			image: { url: `/uploads/${filename}`, mimetype, filename, size },
+		})
+
+		console.log(result)
+
+		res.redirect('/products/create')
+	}
+
 	async updateProduct(req, res) {
 		const id = req.params.id
-		// const { category } = req.body
-		// const { filename, mimetype, size } = req.file
+		const { filename, mimetype, size } = req.file
 
 		const existingProduct = await productModel.findOne({ _id: id })
 
 		if (!existingProduct) return res.render('product-form')
 
-		// const result = await productModel.create({
-		// 	...req.body,
-		// 	image: { url: `/uploads/${filename}`, mimetype, filename, size },
-		// })
-
-		// console.log(existingCategory)
+		await productModel.findOneAndUpdate(
+			{ _id: id },
+			{
+				...req.body,
+				image: { url: `/uploads/${filename}`, mimetype, filename, size },
+			},
+		)
 
 		res.redirect('/products')
 	}
@@ -137,11 +137,9 @@ class ProductController {
 
 		const existingProduct = await productModel.findOne({ _id: id })
 
-		if (!existingProduct) return res.render('product-form')
+		if (!existingProduct) return res.render('products')
 
-		const result = await productModel.findByIdAndDelete({ _id: id })
-
-		console.log(result)
+		await productModel.findByIdAndDelete({ _id: id })
 
 		res.redirect('/products')
 	}

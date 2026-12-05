@@ -11,6 +11,6 @@ router.post('/', upload, productController.createProduct)
 
 router.post('/:id/edit', upload, productController.updateProduct)
 
-router.delete('/:id/delete', upload, productController.deleteProduct)
+router.post('/:id/delete', upload, productController.deleteProduct)
 
 module.exports = router

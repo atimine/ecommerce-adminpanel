@@ -116,11 +116,13 @@
             <a class="round-btn" href="/products/{{id}}/edit" aria-label="Edit {{name}}"><svg class="icon">
                 <use href="#i-edit" />
               </svg></a>
-            <button class="round-btn round-btn--danger" type="button" aria-label="Delete {{name}}" data-confirm
-              data-confirm-title="Delete product?" data-confirm-text="“{{name}}” will be removed permanently."
-              data-confirm-action="/products/{{id}}/delete" data-confirm-button="Delete"><svg class="icon">
-                <use href="#i-trash" />
-              </svg></button>
+            <form action="/products/{{id}}/delete" method="post">
+              <button class="round-btn round-btn--danger" type="submit" aria-label="Delete {{name}}" data-confirm
+                data-confirm-title="Delete product?" data-confirm-text="“{{name}}” will be removed permanently."
+                data-confirm-action="/products/{{id}}/delete" data-confirm-button="Delete"><svg class="icon">
+                  <use href="#i-trash" />
+                </svg></button>
+            </form>
           </div>
         </div>
       </article>
